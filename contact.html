@@ -114,13 +114,6 @@
       <li><a href="contact.html">Contact</a></li>
     </ul>
   </nav>
-
-      <div class="nav-cta">
-        <a href="admissions.html" class="btn btn-gold">Apply Now</a>
-        <button class="hamburger" id="hamburger" aria-label="Menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
     </div>
   </header>
 
@@ -402,30 +395,49 @@
   </footer>
 
   <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
-
   <script>
+    // --- MOBILE MENU LOGIC ---
     const hamburger = document.getElementById('hamburger');
-    const primaryNav = document.getElementById('primaryNav');
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      primaryNav.classList.toggle('open');
-    });
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
 
+    function toggleMenu() {
+      const isOpen = dropdownMenu.classList.toggle('is-open');
+      menuOverlay.classList.toggle('is-open');
+      hamburger.classList.toggle('open');
+      
+      // Prevent scrolling when menu is open
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
+
+    hamburger.addEventListener('click', toggleMenu);
+    menuOverlay.addEventListener('click', toggleMenu);
+
+    // --- YOUR OTHER EXISTING SCRIPTS (Leave these as they are) ---
     const header = document.getElementById('siteHeader');
     const backToTop = document.getElementById('backToTop');
-    window.addEventListener('scroll', () => {
-      header.classList.toggle('scrolled', window.scrollY > 20);
-      backToTop.classList.toggle('visible', window.scrollY > 400);
-    });
-
-    const revealEls = document.querySelectorAll('.contact-card, .faq-item, .feature-card, .section-head, .contact-flex, .map-wrapper');
-    revealEls.forEach(el => el.classList.add('reveal'));
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+    
+    if (header && backToTop) {
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 20);
+        backToTop.classList.toggle('visible', window.scrollY > 400);
       });
-    }, { threshold: 0.12 });
-    revealEls.forEach(el => revealObserver.observe(el));
+    }
+
+    // Reveal on scroll (keep your existing logic here)
+    const revealEls = document.querySelectorAll('.reveal');
+    if (revealEls.length > 0) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => revealObserver.observe(el));
+    }
   </script>
 </body>
 </html>
