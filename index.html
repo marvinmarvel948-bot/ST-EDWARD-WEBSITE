@@ -401,6 +401,103 @@
 
   <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></a>
 
+  <script>
+  
+    /* Animated counters */
+    const counters = document.querySelectorAll('[data-count]');
+    const animateCounter = (el) => {
+      const target = +el.dataset.count;
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const update = () => {
+        current += step;
+        if (current >= target) { el.textContent = target + (target === 98 ? '' : '+'); return; }
+        el.textContent = current;
+        requestAnimationFrame(update);
+      };
+      update();
+    };
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          animateCounter(e.target);
+          statsObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => statsObserver.observe(c));
+
+    /* Reveal-on-scroll animation */
+    const revealEls = document.querySelectorAll('.card, .feature-card, .life-card, .news-card, .testimonial, .two-col, .section-head');
+    revealEls.forEach(el => el.classList.add('reveal'));
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); revealObserver.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+  </script>
+   <script>
+        /* --- HERO SLIDER LOGIC --- */
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    let currentSlide = 0;
+    let slideInterval;
+
+    function showSlide(index) {
+      // Remove active class from all
+      slides.forEach(slide => slide.classList.remove('active'));
+      dots.forEach(dot => dot.classList.remove('active'));
+
+      // Add active class to current
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    }
+
+    // Button clicks
+    nextBtn.addEventListener('click', () => {
+      nextSlide();
+      resetTimer();
+    });
+    
+    prevBtn.addEventListener('click', () => {
+      prevSlide();
+      resetTimer();
+    });
+
+    // Dot clicks
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        currentSlide = index;
+        showSlide(currentSlide);
+        resetTimer();
+      });
+    });
+
+    // Auto-play
+    function startTimer() {
+      slideInterval = setInterval(nextSlide, 5000); // Changes image every 5 seconds
+    }
+    
+    function resetTimer() {
+      clearInterval(slideInterval);
+      startTimer();
+    }
+
+    startTimer();
+    </script>
    <script>
     // --- MOBILE MENU LOGIC ---
     const hamburger = document.getElementById('hamburger');
