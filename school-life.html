@@ -38,7 +38,7 @@
     </div>
   </div>
 
-  <!-- ================= HEADER / NAV ================= -->
+    <!-- ================= HEADER / NAV ================= -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-flex">
       <a href="index.html" class="brand">
@@ -49,16 +49,17 @@
         </div>
       </a>
 
+      <!-- Desktop Nav (Hidden on Mobile) -->
       <nav class="primary-nav" id="primaryNav">
         <ul>
-          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html" class="active">Home</a></li>
           <li><a href="about.html">About Us</a></li>
           <li class="has-dropdown">
             <a href="academics.html">Academics <i class="fas fa-chevron-down"></i></a>
             <ul class="dropdown">
               <li><a href="academics.html#olevel">O-Level</a></li>
               <li><a href="academics.html#alevel">A-Level</a></li>
-              <li><a href="academics.html#departments">Academic Departments</a></li>
+              <li><a href="academics.html#departments">Departments</a></li>
             </ul>
           </li>
           <li class="has-dropdown">
@@ -69,13 +70,51 @@
               <li><a href="admissions.html#enquiry">Enquiry</a></li>
             </ul>
           </li>
-          <li><a href="school-life.html" class="active">School Life</a></li>
+          <li><a href="school-life.html">School Life</a></li>
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="news.html">News &amp; Events</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
 
+      <div class="nav-cta">
+        <a href="admissions.html" class="btn btn-gold">Apply Now</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MOBILE OVERLAY & DROPDOWN ================= -->
+  <div class="menu-overlay" id="menuOverlay"></div>
+
+  <nav class="dropdown-card" id="dropdownMenu">
+    <ul class="dropdown-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li>
+        <a href="academics.html">Academics</a>
+        <div class="dropdown-sub">
+          <a href="academics.html#olevel">O-Level (S1-S4)</a>
+          <a href="academics.html#alevel">A-Level (S5-S6)</a>
+          <a href="academics.html#departments">Departments</a>
+        </div>
+      </li>
+      <li>
+        <a href="admissions.html">Admissions</a>
+        <div class="dropdown-sub">
+          <a href="admissions.html#requirements">Requirements</a>
+          <a href="admissions.html#fees">Fees Structure</a>
+          <a href="admissions.html#enquiry">Enquiry</a>
+        </div>
+      </li>
+      <li><a href="school-life.html">School Life</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="news.html">News &amp; Events</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
       <div class="nav-cta">
         <a href="admissions.html" class="btn btn-gold">Apply Now</a>
         <button class="hamburger" id="hamburger" aria-label="Menu">
